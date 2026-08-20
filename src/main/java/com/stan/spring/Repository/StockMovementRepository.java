@@ -11,6 +11,8 @@ import java.util.List;
 import com.stan.spring.Connexion;
 import com.stan.spring.Model.MovementType;
 import com.stan.spring.Model.StockMovement;
+import com.stan.spring.Model.DTO.StockMovementDTO;
+
 import java.sql.Statement;
 
 
@@ -62,5 +64,23 @@ public class StockMovementRepository {
                 throw new RuntimeException("Error"+e); 
              }
     }
+    public StockMovementDTO insert(StockMovementDTO stockMovementDTO) {
+    String sql = "INSERT INTO stockMovement (id, created_at, movement_type, quantity, id_Product) VALUES (?, ?, ?, ?, ?)";
+    
+    try (Connection conn = Connexion.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        
+        stmt.setString(1, stockMovementDTO.getId());
+        stmt.setTimestamp(2, stockMovementDTO.getTimestamp("created_at").toInstant());
+        stmt.setString(3, stockMovementDTO.getMovementType().name());
+        stmt.setInt(4, stockMovementDTO.getQuantity());
+        stmt.setString(5, stockMovementDTO.getIdProduct()); 
+        
+        stmt.executeUpdate();
+        
+    } catch (SQLException e) { 
+        throw new RuntimeException("Error " + e); 
+    }
+}
 }
 

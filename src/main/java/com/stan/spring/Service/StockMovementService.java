@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.stan.spring.Model.MovementType;
 import com.stan.spring.Model.StockMovement;
+import com.stan.spring.Model.DTO.StockMovementDTO;
 import com.stan.spring.Repository.*;
 
 @Service
@@ -25,6 +26,9 @@ public class StockMovementService {
     }
     public List<StockMovement> getAllStockMovementOfStock( String id ){ 
         return stockMovementRepository.findById(id);
+    }
+    public StockMovementDTO save(StockMovementDTO stockMovementDTO){ 
+        return stockMovementRepository.insert(stockMovementDTO);
     }
 
 }
