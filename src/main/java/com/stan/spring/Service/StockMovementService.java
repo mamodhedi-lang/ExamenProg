@@ -22,6 +22,9 @@ public class StockMovementService {
     return result.stream()
                  .filter(p -> p.getMovementType() == movementType)
                  .collect(Collectors.toList());
-}
+    }
+    public List<StockMovement> getAllStockMovementOfStock( String id ){ 
+        return stockMovementRepository.findById(id);
+    }
 
 }
